@@ -4,7 +4,7 @@
 
 	<EmptyMass>125000</EmptyMass>
 		<PayloadMass>1800</PayloadMass>
-		<Length>18.8</Length>
+		<Length>18.92</Length>
 		<WheelDiameter>1.25</WheelDiameter>
 		<MainResist>default</MainResist>
 		<WheelRailFriction>loco-DC</WheelRailFriction>
@@ -56,6 +56,42 @@
 
 	<Model>
 		<ModelName>chs2t/chs2t-cabview.gltf</ModelName>
+		<AnimationsConfigDir>chs2t</AnimationsConfigDir>
+	</Model>
+
+	<Model>
+		<ModelName>default-objects/SA-3_loco_CHS_fwd.gltf</ModelName>
+		<ModelShift>0.0 9.46 1.05</ModelShift>
+		<AnimationsConfigDir>chs2t</AnimationsConfigDir>
+	</Model>
+
+	<Model>
+		<ModelName>default-objects/SA-3_loco_CHS_bwd.gltf</ModelName>
+		<ModelShift>0.0 -9.46 1.05</ModelShift>
+		<AnimationsConfigDir>chs2t</AnimationsConfigDir>
+	</Model>
+
+	<Model>
+		<ModelName>default-objects/Hose369a_loco_BP_fixV_L_fwd.gltf</ModelName>
+		<ModelShift>-0.33 9.14 0.86</ModelShift>
+		<AnimationsConfigDir>chs2t</AnimationsConfigDir>
+	</Model>
+
+	<Model>
+		<ModelName>default-objects/Hose369a_loco_BP_fixV_L_bwd.gltf</ModelName>
+		<ModelShift>0.33 -9.14 0.86</ModelShift>
+		<AnimationsConfigDir>chs2t</AnimationsConfigDir>
+	</Model>
+
+	<Model>
+		<ModelName>default-objects/HoseR17_loco_FL_R_fwd.gltf</ModelName>
+		<ModelShift>0.33 9.14 0.86</ModelShift>
+		<AnimationsConfigDir>chs2t</AnimationsConfigDir>
+	</Model>
+
+	<Model>
+		<ModelName>default-objects/HoseR17_loco_FL_R_bwd.gltf</ModelName>
+		<ModelShift>-0.33 -9.14 0.86</ModelShift>
 		<AnimationsConfigDir>chs2t</AnimationsConfigDir>
 	</Model>
 
