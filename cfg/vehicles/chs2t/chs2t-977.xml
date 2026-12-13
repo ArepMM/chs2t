@@ -60,13 +60,13 @@
 	</Model>
 
 	<Model>
-		<ModelName>default-objects/SA-3_loco_CHS_fwd.gltf</ModelName>
+		<ModelName>chs2t/SA-3_loco_CHS_fwd.gltf</ModelName>
 		<ModelShift>0.0 9.46 1.05</ModelShift>
 		<AnimationsConfigDir>chs2t</AnimationsConfigDir>
 	</Model>
 
 	<Model>
-		<ModelName>default-objects/SA-3_loco_CHS_bwd.gltf</ModelName>
+		<ModelName>chs2t/SA-3_loco_CHS_bwd.gltf</ModelName>
 		<ModelShift>0.0 -9.46 1.05</ModelShift>
 		<AnimationsConfigDir>chs2t</AnimationsConfigDir>
 	</Model>
