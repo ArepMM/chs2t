@@ -115,6 +115,8 @@ void CHS2T::process(const simulator_time_t& t, const double& dt)
 void CHS2T::preStep(const double& t)
 {
     preStepCouplings(t);
+
+    preStepHoses(t);
 }
 
 //------------------------------------------------------------------------------

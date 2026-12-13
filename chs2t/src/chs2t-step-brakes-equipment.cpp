@@ -13,6 +13,32 @@
 //------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------
+void CHS2T::preStepHoses(const double& t)
+{
+    (void) t;
+
+    hose_fl_fwd->setVehiclePosition(profile_point_data.position,
+                                    profile_point_data.right,
+                                    profile_point_data.orth,
+                                    profile_point_data.up);
+    hose_fl_bwd->setVehiclePosition(profile_point_data.position,
+                                    -profile_point_data.right,
+                                    -profile_point_data.orth,
+                                    profile_point_data.up);
+
+    hose_bp_fwd->setVehiclePosition(profile_point_data.position,
+                                    profile_point_data.right,
+                                    profile_point_data.orth,
+                                    profile_point_data.up);
+    hose_bp_bwd->setVehiclePosition(profile_point_data.position,
+                                    -profile_point_data.right,
+                                    -profile_point_data.orth,
+                                    profile_point_data.up);
+}
+
+//------------------------------------------------------------------------
+//
+//------------------------------------------------------------------------
 void CHS2T::stepBrakesEquipment(const double& t, const double& dt)
 {
     // Тормозная магистраль

@@ -398,171 +398,45 @@ enum
     SOUND_SAND_DELIVERY = 324,
     SOUND_TRACTION_ELECTROENGINE = 325,
 
+
+    // Рукава питательной магистрали
+    HOSE_FL_FWD_ANGLE_SIDE = 326,   ///< Поворот переднего рукава ПМ влево-вправо (0.0 .. 2.0), радиан
+    HOSE_FL_FWD_ANGLE_DOWN = 327,   ///< Поворот переднего рукава ПМ вниз-вверх (0.0 .. 2.0), радиан
+    HOSE_FL_FWD_ANGLE_HEAD_UP = 328,///< Поворот передней соединительной головки ПМ вниз-вверх (0.0 .. 2.0), радиан
+    ANGLECOCK_FL_FWD_STATE = 329,   ///< Рукоятка переднего концевого крана ПМ
+
+    HOSE_FL_BWD_ANGLE_SIDE = 330,   ///< Поворот заднего рукава ПМ влево-вправо (0.0 .. 2.0), радиан
+    HOSE_FL_BWD_ANGLE_DOWN = 331,   ///< Поворот заднего рукава ПМ вниз-вверх (0.0 .. 2.0), радиан
+    HOSE_FL_BWD_ANGLE_HEAD_UP = 332,///< Поворот задней соединительной головки ПМ вниз-вверх (0.0 .. 2.0), радиан
+    ANGLECOCK_FL_BWD_STATE = 333,   ///< Рукоятка заднего концевого крана ПМ
+
+    // Рукава тормозной магистрали
+    HOSE_BP_FWD_ANGLE_SIDE = 334,   ///< Поворот переднего рукава ТМ влево-вправо (0.0 .. 2.0), радиан
+    HOSE_BP_FWD_ANGLE_DOWN = 335,   ///< Поворот переднего рукава ТМ вниз-вверх (0.0 .. 2.0), радиан
+    HOSE_BP_FWD_ANGLE_HEAD_UP = 336,///< Поворот передней соединительной головки ТМ вниз-вверх (0.0 .. 2.0), радиан
+    ANGLECOCK_BP_FWD_STATE = 337,   ///< Рукоятка переднего концевого крана ТМ
+    HOSE_BP_FWD_HOLDER_STATE = 338, ///< Рукоятка переднего кронштейна ТМ
+
+    HOSE_BP_BWD_ANGLE_SIDE = 339,   ///< Поворот заднего рукава ТМ влево-вправо (0.0 .. 2.0), радиан
+    HOSE_BP_BWD_ANGLE_DOWN = 340,   ///< Поворот заднего рукава ТМ вниз-вверх (0.0 .. 2.0), радиан
+    HOSE_BP_BWD_ANGLE_HEAD_UP = 341,///< Поворот задней соединительной головки ТМ вниз-вверх (0.0 .. 2.0), радиан
+    ANGLECOCK_BP_BWD_STATE = 342,   ///< Рукоятка заднего концевого крана ТМ
+    HOSE_BP_BWD_HOLDER_STATE = 343, ///< Рукоятка заднего кронштейна ТМ
+
+    // Автосцепки
+    COUPLING_FWD_OPERATING_ROD = 344,   ///< Состояние переднего расцепного рычата (0 - закреплён, 1 - нормальное, 2 - натянутая цепочка, 3 - расцепление, 4 - зафиксирован)
+    COUPLING_FWD_LOCK_STATE = 345,      ///< Состояние замка передней автосцепки (0 - нормальное, 1 - расцепленное)
+    COUPLING_FWD_LOCKKEEPER = 346,      ///< Состояние замкодержателя передней автосцепки (0 - нормальное, 1 - удержание замка)
+    COUPLING_FWD_ROTATE_STATE = 347,    ///< Поворот корпуса передней сцепки к соседней
+    COUPLING_FWD_SHIFT = 348,           ///< Смещение корпуса передней сцепки к соседней
+
+    COUPLING_BWD_OPERATING_ROD = 349,   ///< Состояние заднего расцепного рычата (0 - закреплён, 1 - нормальное, 2 - натянутая цепочка, 3 - расцепление, 4 - зафиксирован)
+    COUPLING_BWD_LOCK_STATE = 350,      ///< Состояние замка задней автосцепки (0 - нормальное, 1 - расцепленное)
+    COUPLING_BWD_LOCKKEEPER = 351,      ///< Состояние замкодержателя задней автосцепки (0 - нормальное, 1 - удержание замка)
+    COUPLING_BWD_ROTATE_STATE = 352,    ///< Поворот корпуса задней сцепки к соседней
+    COUPLING_BWD_SHIFT = 353,           ///< Смещение корпуса задней сцепки к соседней
+
     SIGNALS_NUM_TOTAL
-
-
-/*
-    KONTROLLER = 0,
-    REVERSOR = 1,
-    SHTURVAL = 2,
-    HANDLE_RT = 3,
-    SHTUR_SVISTOK = 4,
-
-    STRELKA_POS = 10,
-
-    STRELKA_AMP1 = 11,
-    STRELKA_AMP2 = 12,
-    STRELKA_AMP3 = 13,
-
-    STRELKA_PM = 14,
-    STRELKA_TC = 15,
-    STRELKA_EDT = 16,
-    STRELKA_UR = 17,
-    STRELKA_TM = 18,
-
-    STRELKA_UKS = 19,
-
-    KRAN395_RUK = 20,
-    KRAN254_RUK = 21,
-
-    SIGLIGHT_P = 22,
-    SIGLIGHT_SP = 23,
-    SIGLIGHT_S = 24,
-    SIGLIGHT_ZERO = 25,
-    SIGLIGHT_R = 26,
-
-    SIGLIGHT_T = 27,
-    SIGLIGHT_PEREKRISHA = 28,
-    SIGLIGHT_O = 29,
-    SIGLIGHT_NAR_SYNC = 30,
-    SIGLIGHT_NO_BRAKES_RELEASE = 31,
-    SIGLIGHT_PESOK = 32,
-    SIGLIGHT_ZASHITA = 33,
-    SIGLIGHT_GALYZI = 34,
-    SIGLIGHT_MK = 35,
-    SIGLIGHT_ACCUM2 = 36,
-    SIGLIGHT_ACCUM1 = 37,
-    SIGLIGHT_RAZED = 38,
-
-    PANT1 = 40,
-    PANT2 = 41,
-
-    SW_PNT1 = 42,
-    SW_PNT2 = 43,
-    INDICATOR_BV = 44,
-    SW_BV = 45,
-
-    SW_EPT = 46,
-    SW_MK1 = 47,
-    SW_MK2 = 48,
-    SW_VK = 49,
-
-    BLINDS = 50,
-
-    SW_MV = 51,
-    SW_CAB_LIGHT = 52,
-    SW_BF_LEFT = 53,
-    SW_BF_RIGHT = 54,
-    SW_SPOT_LIGHT = 55,
-
-    STRELKA_U_BAT = 56,
-    STRELKA_U_EPT = 57,
-
-    STRELKA_SPEED = 58,
-
-    SW_EDT = 59,
-
-    VAL_PR_SKOR1 = 60,
-    VAL_PR_SKOR2 = 61,
-
-    LS_G = 62,
-    LS_R = 63,
-    LS_W = 64,
-    LS_Y = 65,
-    LS_YR = 66,
-
-    EPK = 67,
-
-    BUTTON_SBROS_CPC = 68,
-    BUTTON_LOCO_RELEASE = 69,
-
-    CAB1_RB1 = 70,
-    CAB1_RBS = 71,
-
-    WHEEL_1 = 194,
-    WHEEL_2 = 195,
-    WHEEL_3 = 196,
-    WHEEL_4 = 197,
-    WHEEL_5 = 198,
-    WHEEL_6 = 199,
-
-    SOUND_5_10 = 201,
-    SOUND_10_20 = 202,
-    SOUND_20_30 = 203,
-    SOUND_30_40 = 204,
-    SOUND_40_50 = 205,
-    SOUND_50_60 = 206,
-    SOUND_60_70 = 207,
-    SOUND_70_80 = 208,
-    SOUND_80_90 = 209,
-    SOUND_90_100 = 210,
-    SOUND_100_110 = 211,
-    SOUND_110_X = 212,
-
-    SOUND_SVISTOK = 213,
-    SOUND_TIFON = 214,
-
-    SOUND_REVERSOR = 215,
-    SOUND_CONTROLLER1 = 216,
-    SOUND_CONTROLLER2 = 217,
-    SOUND_CONTROLLER3 = 218,
-    SOUND_CONTROLLER4 = 219,
-    SOUND_CONTROLLER5 = 220,
-
-    SOUND_BRAKE_CRANE_CHANGE_POS = 221,
-    SOUND_BRAKE_CRANE_ER_STAB_FLOW = 222,
-    SOUND_BRAKE_CRANE_ER_FILL_FLOW = 223,
-    SOUND_BRAKE_CRANE_ER_DRAIN_FLOW = 224,
-    SOUND_BRAKE_CRANE_BP_FILL_FLOW = 225,
-    SOUND_BRAKE_CRANE_BP_DRAIN_FLOW = 226,
-    SOUND_LOCO_CRANE_CHANGE_POS = 227,
-    SOUND_LOCO_CRANE_BC_FILL_FLOW = 228,
-    SOUND_LOCO_CRANE_BC_DRAIN_FLOW = 229,
-
-    SOUND_SPEED_METER_SL2M = 230,
-    SOUND_EPK_KEY = 231,
-    SOUND_EPK_WHISTLE = 232,
-
-    SOUND_PANT_BWD_UP = 234,
-    SOUND_PANT_BWD_DOWN = 235,
-    SOUND_PANT_FWD_UP = 236,
-    SOUND_PANT_FWD_DOWN = 237,
-    SOUND_BV_ON = 238,
-    SOUND_BV_OFF = 239,
-
-    SOUND_SAND_DELIVERY = 240,
-    SOUND_COMPRESSOR_1 = 241,
-    SOUND_COMPRESSOR_2 = 242,
-    SOUND_FAN_1 = 243,
-    SOUND_FAN_2 = 244,
-    SOUND_FAN_PTR = 245,
-
-    SOUND_SWITCHER_EPB = 251,
-    SOUND_SWITCHER_COMPR_1 = 252,
-    SOUND_SWITCHER_PANT_F = 253,
-    SOUND_SWITCHER_GV = 254,
-    SOUND_SWITCHER_FANS = 255,
-    SOUND_SWITCHER_COMPR_2 = 256,
-    SOUND_SWITCHER_PANT_B = 257,
-    SOUND_SWITCHER_BLINDS = 258,
-    SOUND_SWITCHER_LIGHT = 259,
-    SOUND_SWITCHER_BUF_LIGHT_L = 260,
-    SOUND_SWITCHER_BUF_LIGHT_R = 261,
-    SOUND_SWITCHER_PROJECTOR = 262,
-    SOUND_SWITCHER_EDT = 263,
-
-    SOUND_TRACTION_ELECTROENGINE = 265,
-*/
 };
 
 #endif // CHS2T_SIGNALS_H
