@@ -1,5 +1,17 @@
 #include "km-21kr2.h"
 
+#include <cmath>
+#include <vehicle-control-signals-container.h>
+
+//------------------------------------------------------------------------------
+//  ID контроллов IOController реверсивной рукоятки
+//------------------------------------------------------------------------------
+namespace
+{
+    constexpr uint16_t km_reverser_pos_id      = 320;
+    constexpr uint16_t km_reverser_presence_id = 321;
+    constexpr uint16_t km_main_io_id           = 352;
+}
 
 
 //------------------------------------------------------------------------------
@@ -8,6 +20,15 @@
 Km21KR2::Km21KR2(QObject* parent) : Device(parent)
 {
     y.resize(1);
+}
+
+//------------------------------------------------------------------------------
+//
+//------------------------------------------------------------------------------
+void Km21KR2::setIOControl(const VehiclesControlSignalsContainer *inputs, size_t cab_idx)
+{
+    iocontrols = inputs;
+    iocontrol_cab = cab_idx;
 }
 
 //------------------------------------------------------------------------------
@@ -277,6 +298,46 @@ void Km21KR2::stepKeysControl(double t, double dt)
     (void) t;
     (void) dt;
 
+    // Управление реверсивной рукояткой из IOController
+    bool reverser_io = false;
+
+    if (iocontrols)
+    {
+        if (iocontrols->contains(iocontrol_cab, km_reverser_presence_id))
+        {
+            insertReversHandle(iocontrols->getBool(iocontrol_cab, km_reverser_presence_id));
+            reverser_io = true;
+        }
+
+        if (iocontrols->contains(iocontrol_cab, km_reverser_pos_id))
+        {
+            setReversHandlePos(static_cast<std::int8_t>(std::lround(iocontrols->getValue(iocontrol_cab, km_reverser_pos_id))));
+            reverser_io = true;
+        }
+    }
+
+    // Управление главным контроллером (штурвалом) из IOController
+    bool main_io = false;
+
+    if (iocontrols && iocontrols->contains(iocontrol_cab, km_main_io_id))
+    {
+        const int cmd = static_cast<int>(std::lround(iocontrols->getValue(iocontrol_cab, km_main_io_id)));
+        const bool pressed = iocontrols->getParam(iocontrol_cab, km_main_io_id, 0) > 0.5f;
+        const int fw = static_cast<int>(std::lround(iocontrols->getParam(iocontrol_cab, km_main_io_id, 1)));
+
+        if (pressed)
+        {
+            setFieldWeakPos(static_cast<std::int8_t>(fw));
+        }
+        else
+        {
+            setControlPos(static_cast<std::int8_t>(cmd));
+            setFieldWeakPos(0);
+        }
+
+        main_io = true;
+    }
+
     controlState.k01 = (reverseState == 1);
     controlState.k02 = (reverseState == -1);
 
@@ -293,218 +354,4 @@ void Km21KR2::stepKeysControl(double t, double dt)
     {
         return;
     }
-
-    if (!pressed_keys)
-    {
-        old_key_state_fwd_or_bwd = false;
-        old_key_state_inc_or_dec = false;
-
-        if ((getMainHeight() <= 0.99) && (mainShaftPos != -2))
-        {
-            setControlPos(0);
-        }
-        return;
-    }
-
-    bool key_fwd = getKeyState(*pressed_keys, KEY_W);
-    bool key_bwd = getKeyState(*pressed_keys, KEY_S);
-    bool key_traction = getKeyState(*pressed_keys, KEY_A);
-    bool key_reset = getKeyState(*pressed_keys, KEY_D);
-    bool key_traction_auto = getKeyState(*pressed_keys, KEY_Q);
-    bool key_reset_auto = getKeyState(*pressed_keys, KEY_E);
-    bool isShift = isModifier(*pressed_keys, MODIFIER_OnlyShift);
-    bool isControl = isModifier(*pressed_keys, MODIFIER_OnlyControl);
-
-    if (key_fwd)
-    {
-        if (isShift)
-        {
-            old_key_state_fwd_or_bwd = true;
-
-            // Shift - вставляем реверсивку
-            insertReversHandle(true);
-            return;
-        }
-
-        if (isControl)
-        {
-            old_key_state_fwd_or_bwd = true;
-
-            // Ctrl - извлекаем реверсивку
-            insertReversHandle(false);
-            return;
-        }
-
-        if (!old_key_state_fwd_or_bwd)
-        {
-            // Управление реверсивной рукояткой
-            setReversHandlePos(reverseState + 1);
-        }
-
-        old_key_state_fwd_or_bwd = true;
-        return;
-    }
-
-    if (key_bwd)
-    {
-        if (isControl)
-        {
-            old_key_state_fwd_or_bwd = true;
-
-            // Ctrl - быстрый возврат в нулевую позицию
-            setReversHandlePos(0);
-            return;
-        }
-
-        if (!old_key_state_fwd_or_bwd)
-        {
-            // Управление реверсивной рукояткой
-            setReversHandlePos(reverseState - 1);
-        }
-
-        old_key_state_fwd_or_bwd = true;
-        return;
-    }
-
-    old_key_state_fwd_or_bwd = false;
-
-    if (key_reset_auto)
-    {
-        old_key_state_inc_or_dec = true;
-
-        // Управление командным валом
-        setControlPos(-2);
-        return;
-    }
-
-    if (key_reset)
-    {
-        if (isControl)
-        {
-            old_key_state_inc_or_dec = true;
-
-            // Ctrl - Быстрый сброс штурвала в ноль
-            setControlPos(0);
-            setFieldWeakPos(0);
-            return;
-        }
-
-        if (mainShaftPos == -2)
-        {
-            old_key_state_inc_or_dec = true;
-            return;
-        }
-
-        if (!old_key_state_inc_or_dec)
-        {
-            if (isShift)
-            {
-                old_key_state_inc_or_dec = true;
-
-                // Управление валом ослабления поля
-                setFieldWeakPos(fieldWeakShaft - 1);
-                return;
-            }
-
-            // Управление командным валом
-            setControlPos(-1);
-        }
-
-        old_key_state_inc_or_dec = true;
-        return;
-    }
-
-    if (key_traction)
-    {
-        if ((mainShaftPos == -2) && (!key_reset_auto))
-        {
-            old_key_state_inc_or_dec = true;
-
-            // Возврат из автосброса
-            setControlPos(0);
-            return;
-        }
-
-        if (!old_key_state_inc_or_dec)
-        {
-            if (isShift)
-            {
-                // Обрабатываем удержание клавиши до вдавливания штуравла
-                old_key_state_inc_or_dec = (getMainHeight() > 0.99);
-
-                // Управление валом ослабления поля
-                setFieldWeakPos(fieldWeakShaft + 1);
-                return;
-            }
-
-            // Управление командным валом
-            setControlPos(1);
-        }
-
-        old_key_state_inc_or_dec = true;
-        return;
-    }
-
-    if (key_traction_auto)
-    {
-        if ((mainShaftPos == -2) && (!key_reset_auto))
-        {
-            // Возврат из автосброса
-            old_key_state_inc_or_dec = true;
-            setControlPos(0);
-            return;
-        }
-
-        if (!old_key_state_inc_or_dec)
-        {
-            // Управление командным валом
-            setControlPos(2);
-        }
-
-        old_key_state_inc_or_dec = true;
-        return;
-    }
-
-    old_key_state_inc_or_dec = false;
-
-    // Автовозврат из нефиксированных положений
-    if (mainShaftPos != -2)
-    {
-        setControlPos(0);
-    }
-    if (fieldWeakShaft == 0)
-    {
-        ref_height_for_field_weak = false;
-    }
-}
-
-//------------------------------------------------------------------------------
-//
-//------------------------------------------------------------------------------
-void Km21KR2::stepExternalControl(double t, double dt)
-{
-    (void) t;
-    (void) dt;
-
-    if (!control_signals)
-        return;
-
-    /*connectSignals(KM_K01, k01);
-    connectSignals(KM_K02, k02);
-    connectSignals(KM_K21, k21);
-    connectSignals(KM_K22, k22);
-    connectSignals(KM_K23, k23);
-    connectSignals(KM_K25, k25);
-    connectSignals(KM_K31, k31);
-    connectSignals(KM_K32, k32);
-    connectSignals(KM_K33, k33);*/
-}
-
-//------------------------------------------------------------------------------
-//
-//------------------------------------------------------------------------------
-void Km21KR2::connectSignals(ControllerSignals cs, bool &k)
-{
-    if (control_signals->analogSignal[cs].is_active)
-        k = static_cast<bool>(control_signals->analogSignal[cs].cur_value);
 }

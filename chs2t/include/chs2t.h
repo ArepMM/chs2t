@@ -460,7 +460,7 @@ private:
     void process(const simulator_time_t& t, const double& dt) override;
 
     /// Управление
-    void keyProcess(const simulator_time_t& t, const double& dt);
+    void stepControls(const double& t, const double& dt);
 
     /// Отладочная строка
     void debugPrint(const simulator_time_t& t, const double& dt);
@@ -471,9 +471,6 @@ private:
     /// Сигналы для озвучки
     void soundsOutput(const simulator_time_t& t, const double& dt);
     float motorSoundSignal();
-
-    /// Вывод данных на внешние СОИ
-    void hardwareOutput();
 
 
     /// Предварительные расчёты перед симуляцией
@@ -574,6 +571,61 @@ private:
     int front_pant_idx = 0;
 
     TriggerControl shunting_mode_switcher[CABS_NUM];
+
+    /// Идентификаторы контролов IOController, читаемых в коде электровоза
+    enum
+    {
+        IO_CRANE_395 = 313,
+        IO_CRANE_254 = 314,
+        IO_AUTOSTART = 315,
+        IO_AUTOSTOP  = 316,
+        IO_EPK_KEY_TURN     = 322,
+        IO_EPK_KEY_PRESENCE = 323,
+
+        IO_SVISTOK       = 324,
+        IO_TIFON         = 325,
+        IO_SAND          = 326,
+        IO_LOCO_RELEASE  = 327,
+        IO_SBROS_CPC     = 328,
+        IO_RBS           = 329,
+        IO_RB1           = 330,
+        IO_RBP           = 331,
+        IO_SHUNTING_MODE = 332,
+        IO_AUTOPILOT     = 333,
+        IO_EDT_HANDLE    = 334,
+        IO_SHUTOFF_CRANE = 335,
+        IO_COMBINE_CRANE = 336,
+
+        IO_ANGLECOCK_BP_FWD = 340,
+        IO_ANGLECOCK_BP_BWD = 341,
+        IO_ANGLECOCK_FL_FWD = 342,
+        IO_ANGLECOCK_FL_BWD = 343,
+
+        IO_HOSE_BP_FWD = 344,
+        IO_HOSE_BP_BWD = 345,
+        IO_HOSE_FL_FWD = 346,
+        IO_HOSE_FL_BWD = 347,
+
+        IO_OPER_ROD_FWD     = 348,
+        IO_OPER_ROD_FIX_FWD = 349,
+        IO_OPER_ROD_BWD     = 350,
+        IO_OPER_ROD_FIX_BWD = 351,
+
+        // Тумблеры панели (пересекаются со switcher_io_ids)
+        IO_SWITCHER_PANT_FWD = 300,
+        IO_SWITCHER_PANT_BWD = 301,
+        IO_SWITCHER_FAST_SW  = 302,
+        IO_SWITCHER_COMPR_1  = 303,
+        IO_SWITCHER_COMPR_2  = 304,
+        IO_SWITCHER_FANS     = 305,
+        IO_SWITCHER_BLINDS   = 306,
+
+        // Ключ панели и реверсор
+        IO_PANEL_KEY_TURN     = 317,
+        IO_PANEL_KEY_PRESENCE = 318,
+        IO_REVERS_POS         = 320,
+        IO_REVERS_PRESENCE    = 321
+    };
 
 private slots:
 

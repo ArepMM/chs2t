@@ -29,10 +29,7 @@
 //------------------------------------------------------------------------------
 CHS2T::CHS2T() : Vehicle()
 {
-    analogSignal.resize(SIGNALS_NUM_TOTAL);
-
-    pressed_keys_by_cabine.resize(CABS_NUM);
-    pressed_keys_by_cabine.shrink_to_fit();
+    analogSignal.resize(SIGNALS_NUM_TOTAL);    
 
     Uks = WIRE_VOLTAGE;
     current_kind = 1;
@@ -88,12 +85,6 @@ void CHS2T::initialization()
 
     initRegistrator(modules_dir, custom_cfg_dir);
 
-    for (size_t i = SWP1_POWER_1; i <= SWP1_POWER_10; ++i)
-        feedback_signals.analogSignal[i].cur_value = 1;
-
-    for (size_t i = SWP2_POWER_1; i <= SWP2_POWER_10; ++i)
-        feedback_signals.analogSignal[i].cur_value = 1;
-
     connect(autoStartTimer, &Timer::process, this, &CHS2T::slotAutostart);
 
     connect(autoStopTimer, &Timer::process, this, &CHS2T::slotAutostop);
@@ -109,15 +100,13 @@ void CHS2T::process(const simulator_time_t& t, const double& dt)
     if (needDebugMsg)
         debugPrint(t, dt);
 
-    keyProcess(t, dt);
+    stepControls(t.simulation_seconds, dt);
 
     signalsOutput(t, dt);
 
     soundsOutput(t, dt);
 
     stepAutopilot(t.simulation_seconds, dt);
-
-    hardwareOutput();
 }
 
 //------------------------------------------------------------------------------
@@ -190,18 +179,6 @@ void CHS2T::enableEDT()
 {
     EDT = allowEDT = true;
     EDT_timer.stop();
-}
-
-//------------------------------------------------------------------------------
-//
-//------------------------------------------------------------------------------
-void CHS2T::hardwareOutput()
-{
-    feedback_signals.analogSignal[0].cur_value = TM_manometer->getModbus(brakepipe->getPressure());
-    feedback_signals.analogSignal[1].cur_value = UR_manometer->getModbus(brake_crane[CAB1]->getERpressure());
-    feedback_signals.analogSignal[2].cur_value = ZT_manometer->getModbus(brake_ref_res->getPressure());
-    feedback_signals.analogSignal[3].cur_value = GR_manometer->getModbus(main_reservoir->getPressure());
-    feedback_signals.analogSignal[4].cur_value = TC_manometer->getModbus(brake_mech[0]->getBCpressure());
 }
 
 GET_MODULE(CHS2T)

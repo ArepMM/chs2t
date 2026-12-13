@@ -20,21 +20,15 @@ public:
 
     HandleEDT(QObject *parent = Q_NULLPTR);
 
-    ~HandleEDT();    
+    ~HandleEDT();
 
-    void setBrakeKey(int key) { brakeKey = key; }
-
-    void setReleaseKey(int key) { releaseKey = key; }
-
-    float getHandlePos() const { return static_cast<float>(pos) / 2.0f; }
+    float getHandlePos() const { return static_cast<float>(pos); }
 
     double getControlSignal() const { return control_signal; }
 
+    void setPosition(int p) { pos = p; pos_ref = p; }
+
 private:
-
-    int brakeKey;
-
-    int releaseKey;
 
     int pos;
 
@@ -63,10 +57,6 @@ private:
     void ode_system(const state_vector_t &Y, state_vector_t &dYdt, double t);
 
     void load_config(CfgReader &cfg);
-
-    void stepKeysControl(double t, double dt);
-
-    void stepExternalControl(double t, double dt);
 
 private slots:
 

@@ -3,6 +3,8 @@
 
 #include    "device.h"
 
+class       VehiclesControlSignalsContainer;
+
 //------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
@@ -91,8 +93,10 @@ public:
 
     ~CHS2tSwitchers() override;
 
-    void setControl(std::set<std::uint16_t>* keys = nullptr,
-                    control_signals_t* control_signals = nullptr) override;
+    void setControl(std::set<std::uint16_t>* keys = nullptr) override;
+
+    /// Задать источник сигналов IOController и индекс кабины панели
+    void setIOControl(const VehiclesControlSignalsContainer *inputs, size_t cab_idx);
 
     void step(double t, double dt) override;
 
@@ -150,12 +154,6 @@ private:
     static constexpr std::uint8_t locked_idx[] = {EPB, COMPR_1, PANT_FWD, FAST_SW, FANS, COMPR_2, PANT_BWD, BLINDS};
     static constexpr std::uint8_t no_locked_idx[] = {CAB_LIGHT, BUFLIGHT_L, BUFLIGHT_R, SPOTLIGHT, EDT};
 
-    /// Управляющая клавиша ключа
-    std::uint16_t key_symbol = KEY_Undefined;
-
-    /// Предыдущее состояние управляющей клавиши
-    bool prev_key = false;
-
     /// Разрешение установить ключ (для реализации одного ключа на несколько кабин)
     bool is_key_allowed = true;
 
@@ -167,6 +165,12 @@ private:
 
     /// Переключатели
     SwitcherControl switchers[SWITCHERS_NUMBER];
+
+    /// Источник сигналов IOController
+    const VehiclesControlSignalsContainer *iocontrols = nullptr;
+
+    /// Индекс кабины панели
+    size_t iocontrol_cab = 0;
 
     void ode_system(const state_vector_t &Y, state_vector_t &dYdt, double t) override;
 

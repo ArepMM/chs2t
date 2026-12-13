@@ -3,7 +3,8 @@
 
 #include "device.h"
 #include "km-21kr2-state.h"
-#include  "hardware-signals.h"
+
+class       VehiclesControlSignalsContainer;
 
 //------------------------------------------------------------------------------
 //
@@ -79,15 +80,14 @@ public:
         lock_manual_control = lock;
     }
 
+    /// Задать источник сигналов IOController и индекс кабины
+    void setIOControl(const VehiclesControlSignalsContainer *inputs, size_t cab_idx);
+
 private:
 
     void ode_system(const state_vector_t &Y, state_vector_t &dYdt, double t);
 
     void stepKeysControl(double t, double dt);
-
-    void stepExternalControl(double t, double dt);
-
-    void connectSignals(ControllerSignals cs, bool &k);
 
     /// Разрешение установить реверсивку (для реализации одной рукоятки на несколько кабин)
     bool is_reverse_handle_allowed = true;
@@ -97,10 +97,6 @@ private:
 
     /// Вдавленное состояние контроллера для управления ослаблением поля
     bool ref_height_for_field_weak = false;
-
-    /// Предыдущее состояние управляющих клавиш
-    bool old_key_state_fwd_or_bwd = false;
-    bool old_key_state_inc_or_dec = false;
 
     /// Положение реверсивной рукоятки
     std::int8_t reverseState = 0;
@@ -115,6 +111,12 @@ private:
     ControllerState controlState;
 
     bool lock_manual_control = false;
+
+    /// Источник сигналов IOController
+    const VehiclesControlSignalsContainer *iocontrols = nullptr;
+
+    /// Индекс кабины
+    size_t iocontrol_cab = 0;
 
     /// Признак реверсивной рукоятки
     Trigger is_revers_handle;
