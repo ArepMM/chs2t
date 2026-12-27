@@ -119,8 +119,12 @@ void CHS2T::stepAutopilot(double t, double dt)
         loco_crane[cab_idx]->setHandlePosition(auto_control[cab_idx]->kvt_pos);
 
         // Управление прожектором
-        auto_control[cab_idx]->spotlight_ON ? sw_panel[cab_idx].getSwitcherPtr(CHS2tSwitchers::SPOTLIGHT)->setPosition(CHS2tSwitchers::SPOTLIGHT_HIGH) :
+        if (auto_control[cab_idx]->spotlight_ON)
+            sw_panel[cab_idx].getSwitcherPtr(CHS2tSwitchers::SPOTLIGHT)->setPosition(CHS2tSwitchers::SPOTLIGHT_HIGH);
+        else
             sw_panel[cab_idx].getSwitcherPtr(CHS2tSwitchers::SPOTLIGHT)->setPosition(CHS2tSwitchers::SPOTLIGHT_OFF);
+        initClientInputSignal(cab_idx, 311,
+            sw_panel[cab_idx].getSwitcherPtr(CHS2tSwitchers::SPOTLIGHT)->getPosition());
 
         sand_system->setSandDeliveryOn(auto_control[cab_idx]->sand_ON);
 

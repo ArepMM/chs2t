@@ -120,10 +120,15 @@ void CHS2T::stepControls(const double& t, const double& dt)
 
         if (vc_inputs.contains(cab_idx, IO_AUTOPILOT))
         {
-            if (vc_inputs.getBool(cab_idx, IO_AUTOPILOT))
-                autopilot_switcher[cab_idx].set();
-            else
-                autopilot_switcher[cab_idx].reset();
+            bool ap_cmd = vc_inputs.getBool(cab_idx, IO_AUTOPILOT);
+
+            if (ap_cmd && !autopilot_switcher[cab_idx].getState())
+            {
+                km21KR2[cab_idx].setReversHandlePos(1);
+                initClientInputSignal(cab_idx, IO_REVERS_POS, 1.0f);
+            }
+
+            ap_cmd ? autopilot_switcher[cab_idx].set() : autopilot_switcher[cab_idx].reset();
         }
 
         if (vc_inputs.contains(cab_idx, IO_EDT_HANDLE))
@@ -142,6 +147,22 @@ void CHS2T::stepControls(const double& t, const double& dt)
         if (vc_inputs.contains(cab_idx, IO_COMBINE_CRANE))
         {
             combine_crane[cab_idx]->setCombineCranePosition(static_cast<int>(std::lround(vc_inputs.getValue(cab_idx, IO_COMBINE_CRANE))));
+        }
+    }
+
+    // При автоведении фиксируем состояние буферных фонарей и подсветки приборов
+    for (size_t cab_idx : {CAB1, CAB2})
+    {
+        if (autopilot_switcher[cab_idx].getState())
+        {
+            initClientInputSignal(cab_idx, 308, 0.0f); // CAB_LIGHT = DEVICES_HIGH
+            initClientInputSignal(cab_idx, 309, 2.0f); // BUFLIGHT_L = WHITE
+            initClientInputSignal(cab_idx, 310, 2.0f); // BUFLIGHT_R = WHITE
+        }
+        else if (autopilot_switcher[1 - cab_idx].getState())
+        {
+            initClientInputSignal(cab_idx, 309, 2.0f); // BUFLIGHT_L = WHITE
+            initClientInputSignal(cab_idx, 310, 1.0f); // BUFLIGHT_R = OFF
         }
     }
 
