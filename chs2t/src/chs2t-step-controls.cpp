@@ -105,18 +105,20 @@ void CHS2T::stepControls(const double& t, const double& dt)
                 is_epk_insert = vc_inputs.getBool(cab_idx, IO_EPK_KEY_PRESENCE);
 
             if (is_key_epk_ON)
-            {
                 is_epk_insert = true;
-                if (vc_inputs.contains(cab_idx, IO_EPK_KEY_PRESENCE))
-                    initClientInputSignal(cab_idx, IO_EPK_KEY_PRESENCE, 1.0f);
-            }
 
             epk[cab_idx]->insertKey(is_epk_insert);
             epk[cab_idx]->setKeyOn(is_key_epk_ON);
+
+            if (vc_inputs.contains(cab_idx, IO_EPK_KEY_PRESENCE))
+                initClientInputSignal(cab_idx, IO_EPK_KEY_PRESENCE,
+                                      epk[cab_idx]->isKey() ? 1.0f : 0.0f);
         }
         else if (vc_inputs.contains(cab_idx, IO_EPK_KEY_PRESENCE))
         {
             epk[cab_idx]->insertKey(vc_inputs.getBool(cab_idx, IO_EPK_KEY_PRESENCE));
+            initClientInputSignal(cab_idx, IO_EPK_KEY_PRESENCE,
+                                  epk[cab_idx]->isKey() ? 1.0f : 0.0f);
         }
 
         setButton(rb[cab_idx][RBS], IO_RBS);
