@@ -13,8 +13,6 @@
 	</Common>
 
 	<Vehicle>
-		<ModuleDir>chs2t</ModuleDir>
-		<Module>chs2t</Module>
 		<ModuleConfigDir>chs2t</ModuleConfigDir>
 		<ModuleConfig>chs2t-977</ModuleConfig>
 		<IsOrientationForward>1</IsOrientationForward>
