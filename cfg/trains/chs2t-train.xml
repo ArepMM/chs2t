@@ -9,12 +9,10 @@
 		<NoAir>0</NoAir>
 
 		<Title>ЧС2т-977 с поездом</Title>
-		<Description>Состав из 20 вагонов</Description>
+		<Description>Состав из 16 вагонов</Description>
 	</Common>
 
 	<Vehicle>
-		<ModuleDir>chs2t</ModuleDir>
-		<Module>chs2t</Module>
 		<ModuleConfigDir>chs2t</ModuleConfigDir>
 		<ModuleConfig>chs2t-977</ModuleConfig>
 		<IsOrientationForward>1</IsOrientationForward>
@@ -23,12 +21,66 @@
 	</Vehicle>
 
 	<Vehicle>
-		<ModuleDir>passcar</ModuleDir>
-		<Module>passcar</Module>
+		<ModuleConfigDir>IMR_pass_rzd</ModuleConfigDir>
+		<ModuleConfig>IMR_pass_rzd-13819</ModuleConfig>
+		<IsOrientationForward>1</IsOrientationForward>
+		<Count>3</Count>
+		<PayloadCoeff>1</PayloadCoeff>
+	</Vehicle>
+
+	<Vehicle>
+		<ModuleConfigDir>IMR_pass_rzd</ModuleConfigDir>
+		<ModuleConfig>IMR_pass_rzd-11100</ModuleConfig>
+		<IsOrientationForward>1</IsOrientationForward>
+		<Count>2</Count>
+		<PayloadCoeff>1</PayloadCoeff>
+	</Vehicle>
+
+	<Vehicle>
+		<ModuleConfigDir>IMR_pass_rzd</ModuleConfigDir>
+		<ModuleConfig>IMR_pass_rzd-13819</ModuleConfig>
+		<IsOrientationForward>1</IsOrientationForward>
+		<Count>3</Count>
+		<PayloadCoeff>1</PayloadCoeff>
+	</Vehicle>
+
+	<Vehicle>
+		<ModuleConfigDir>IMR_pass_rzd</ModuleConfigDir>
+		<ModuleConfig>IMR_pass_rzd-65361</ModuleConfig>
+		<IsOrientationForward>1</IsOrientationForward>
+		<Count>1</Count>
+		<PayloadCoeff>1</PayloadCoeff>
+	</Vehicle>
+
+	<Vehicle>
+		<ModuleConfigDir>IMR_pass_rzd</ModuleConfigDir>
+		<ModuleConfig>IMR_pass_rzd-17669</ModuleConfig>
+		<IsOrientationForward>1</IsOrientationForward>
+		<Count>1</Count>
+		<PayloadCoeff>1</PayloadCoeff>
+	</Vehicle>
+
+	<Vehicle>
+		<ModuleConfigDir>IMR_pass_rzd</ModuleConfigDir>
+		<ModuleConfig>IMR_pass_rzd-13819</ModuleConfig>
+		<IsOrientationForward>1</IsOrientationForward>
+		<Count>2</Count>
+		<PayloadCoeff>1</PayloadCoeff>
+	</Vehicle>
+
+	<Vehicle>
+		<ModuleConfigDir>IMR_pass_rzd</ModuleConfigDir>
+		<ModuleConfig>IMR_pass_rzd-11100</ModuleConfig>
+		<IsOrientationForward>1</IsOrientationForward>
+		<Count>1</Count>
+		<PayloadCoeff>1</PayloadCoeff>
+	</Vehicle>
+
+	<Vehicle>
 		<ModuleConfigDir>IMR_pass_rzd</ModuleConfigDir>
 		<ModuleConfig>IMR_pass_rzd-25924</ModuleConfig>
 		<IsOrientationForward>1</IsOrientationForward>
-		<Count>20</Count>
+		<Count>3</Count>
 		<PayloadCoeff>1</PayloadCoeff>
 	</Vehicle>
 

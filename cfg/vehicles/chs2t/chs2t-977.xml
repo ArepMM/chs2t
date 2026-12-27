@@ -2,7 +2,9 @@
 <Config>
 	<Vehicle>
 
-	<EmptyMass>125000</EmptyMass>
+		<ModuleDir>chs2t</ModuleDir>
+		<Module>chs2t</Module>
+		<EmptyMass>125000</EmptyMass>
 		<PayloadMass>1800</PayloadMass>
 		<Length>18.92</Length>
 		<WheelDiameter>1.25</WheelDiameter>
