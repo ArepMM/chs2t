@@ -114,9 +114,11 @@ void CHS2T::stepAutopilot(double t, double dt)
 
         // Управление КрМ
         brake_crane[cab_idx]->setHandlePosition(auto_control[cab_idx]->krm_pos);
+        initClientInputSignal(cab_idx, IO_CRANE_395, brake_crane[cab_idx]->getHandlePosition());
 
         // Управление КВТ
         loco_crane[cab_idx]->setHandlePosition(auto_control[cab_idx]->kvt_pos);
+        initClientInputSignal(cab_idx, IO_CRANE_254, loco_crane[cab_idx]->getHandlePosition());
 
         // Управление прожектором
         if (auto_control[cab_idx]->spotlight_ON)
