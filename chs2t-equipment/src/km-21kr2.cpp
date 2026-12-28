@@ -130,6 +130,7 @@ void Km21KR2::setReversHandlePos(std::int8_t pos)
         sounds[REVERS_CHANGE_POS_SOUND].play();
 
         reverseState = pos;
+        updateCtrlState();
     }
 }
 
@@ -187,6 +188,7 @@ void Km21KR2::setControlPos(std::int8_t pos)
         }
 
         mainShaftPos = pos;
+        updateCtrlState();
     }
 }
 
@@ -222,6 +224,7 @@ void Km21KR2::setFieldWeakPos(std::int8_t pos)
         sounds[MAIN_CHANGE_FIELDWEAK_SOUND].play();
 
         fieldWeakShaft = pos;
+        updateCtrlState();
     }
 }
 
@@ -298,46 +301,49 @@ void Km21KR2::stepKeysControl(double t, double dt)
     (void) t;
     (void) dt;
 
-    // Управление реверсивной рукояткой из IOController
-    bool reverser_io = false;
-
-    if (iocontrols)
+    if (!lock_manual_control)
     {
-        if (iocontrols->contains(iocontrol_cab, km_reverser_presence_id))
+        // Управление реверсивной рукояткой из IOController
+        if (iocontrols)
         {
-            insertReversHandle(iocontrols->getBool(iocontrol_cab, km_reverser_presence_id));
-            reverser_io = true;
+            if (iocontrols->contains(iocontrol_cab, km_reverser_presence_id))
+            {
+                insertReversHandle(iocontrols->getBool(iocontrol_cab, km_reverser_presence_id));
+            }
+
+            if (iocontrols->contains(iocontrol_cab, km_reverser_pos_id))
+            {
+                setReversHandlePos(static_cast<std::int8_t>(std::lround(iocontrols->getValue(iocontrol_cab, km_reverser_pos_id))));
+            }
         }
 
-        if (iocontrols->contains(iocontrol_cab, km_reverser_pos_id))
+        // Управление главным контроллером (штурвалом) из IOController
+        if (iocontrols && iocontrols->contains(iocontrol_cab, km_main_io_id))
         {
-            setReversHandlePos(static_cast<std::int8_t>(std::lround(iocontrols->getValue(iocontrol_cab, km_reverser_pos_id))));
-            reverser_io = true;
+            const int cmd = static_cast<int>(std::lround(iocontrols->getValue(iocontrol_cab, km_main_io_id)));
+            const bool pressed = iocontrols->getParam(iocontrol_cab, km_main_io_id, 0) > 0.5f;
+            const int fw = static_cast<int>(std::lround(iocontrols->getParam(iocontrol_cab, km_main_io_id, 1)));
+
+            if (pressed)
+            {
+                setFieldWeakPos(static_cast<std::int8_t>(fw));
+            }
+            else
+            {
+                setControlPos(static_cast<std::int8_t>(cmd));
+                setFieldWeakPos(0);
+            }
         }
     }
 
-    // Управление главным контроллером (штурвалом) из IOController
-    bool main_io = false;
+    updateCtrlState();
+}
 
-    if (iocontrols && iocontrols->contains(iocontrol_cab, km_main_io_id))
-    {
-        const int cmd = static_cast<int>(std::lround(iocontrols->getValue(iocontrol_cab, km_main_io_id)));
-        const bool pressed = iocontrols->getParam(iocontrol_cab, km_main_io_id, 0) > 0.5f;
-        const int fw = static_cast<int>(std::lround(iocontrols->getParam(iocontrol_cab, km_main_io_id, 1)));
-
-        if (pressed)
-        {
-            setFieldWeakPos(static_cast<std::int8_t>(fw));
-        }
-        else
-        {
-            setControlPos(static_cast<std::int8_t>(cmd));
-            setFieldWeakPos(0);
-        }
-
-        main_io = true;
-    }
-
+//------------------------------------------------------------------------------
+//
+//------------------------------------------------------------------------------
+void Km21KR2::updateCtrlState()
+{
     controlState.k01 = (reverseState == 1);
     controlState.k02 = (reverseState == -1);
 
@@ -349,9 +355,4 @@ void Km21KR2::stepKeysControl(double t, double dt)
     controlState.k31 = (fieldWeakShaft == 1 || fieldWeakShaft == 4 || fieldWeakShaft == 5 );
     controlState.k32 = (fieldWeakShaft == 2 || fieldWeakShaft == 4);
     controlState.k33 = (fieldWeakShaft == 3 || fieldWeakShaft == 5);
-
-    if (lock_manual_control)
-    {
-        return;
-    }
 }

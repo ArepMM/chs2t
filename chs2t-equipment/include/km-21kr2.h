@@ -89,6 +89,8 @@ private:
 
     void stepKeysControl(double t, double dt);
 
+    void updateCtrlState();
+
     /// Разрешение установить реверсивку (для реализации одной рукоятки на несколько кабин)
     bool is_reverse_handle_allowed = true;
 
