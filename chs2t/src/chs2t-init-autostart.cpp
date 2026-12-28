@@ -220,15 +220,18 @@ void CHS2T::slotAutostart()
 //------------------------------------------------------------------------------
 bool CHS2T::UpPantograph(int pant_idx, int cab_idx)
 {
-    int sw_idx = CHS2tSwitchers::PANT_FWD;
+    int sw_idx;
+    int io_idx;
 
     if (pant_idx == PANT1)
     {
         sw_idx = (cab_idx == CAB1) ? CHS2tSwitchers::PANT_FWD : CHS2tSwitchers::PANT_BWD;
+        io_idx = (cab_idx == CAB1) ? IO_SWITCHER_PANT_FWD : IO_SWITCHER_PANT_BWD;
     }
     else
     {
         sw_idx = (cab_idx == CAB1) ? CHS2tSwitchers::PANT_BWD : CHS2tSwitchers::PANT_FWD;
+        io_idx = (cab_idx == CAB1) ? IO_SWITCHER_PANT_BWD : IO_SWITCHER_PANT_FWD;
     }
 
     if (!pantographs[pant_idx]->isUp())
@@ -236,7 +239,9 @@ bool CHS2T::UpPantograph(int pant_idx, int cab_idx)
         if (sw_panel[cab_idx].getSwitcherPtr(sw_idx)->getPosition() != CHS2tSwitchers::PANT_ON)
         {
             if (!lock_pant_sw[pant_idx])
+            {
                 switcherController(sw_panel[cab_idx].getSwitcherPtr(sw_idx), CHS2tSwitchers::PANT_ON);
+            }
         }
         else
         {
@@ -244,6 +249,7 @@ bool CHS2T::UpPantograph(int pant_idx, int cab_idx)
             lock_pant_sw[pant_idx] = true;
         }
 
+        initClientInputSignal(cab_idx, io_idx, sw_panel[cab_idx].getSwitcherPosition(sw_idx));
         return true;
     }
 
@@ -255,26 +261,28 @@ bool CHS2T::UpPantograph(int pant_idx, int cab_idx)
 //------------------------------------------------------------------------------
 bool CHS2T::DownPantograph(int pant_idx, int cab_idx)
 {
-    int sw_idx = CHS2tSwitchers::PANT_FWD;
+    int sw_idx;
+    int io_idx;
 
     if (pant_idx == PANT1)
     {
         sw_idx = (cab_idx == CAB1) ? CHS2tSwitchers::PANT_FWD : CHS2tSwitchers::PANT_BWD;
+        io_idx = (cab_idx == CAB1) ? IO_SWITCHER_PANT_FWD : IO_SWITCHER_PANT_BWD;
     }
     else
     {
         sw_idx = (cab_idx == CAB1) ? CHS2tSwitchers::PANT_BWD : CHS2tSwitchers::PANT_FWD;
+        io_idx = (cab_idx == CAB1) ? IO_SWITCHER_PANT_BWD : IO_SWITCHER_PANT_FWD;
     }
 
     if (!pantographs[pant_idx]->isDown())
     {
         switcherController(sw_panel[cab_idx].getSwitcherPtr(sw_idx), CHS2tSwitchers::PANT_DOWN);
+        initClientInputSignal(cab_idx, io_idx, sw_panel[cab_idx].getSwitcherPosition(sw_idx));
         return true;
     }
-    else
-    {
-        lock_pant_sw[pant_idx] = false;
-    }
+
+    lock_pant_sw[pant_idx] = false;
 
     return false;
 }
