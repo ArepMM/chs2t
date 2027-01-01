@@ -34,7 +34,7 @@ public:
     /// Признак экстренного торможения
     bool isEmergency() const;
 
-    void step(double t, double dt);
+    void step(double t, double dt) override;
 
 private:
 
@@ -46,9 +46,9 @@ private:
 
     double p_add_current;
 
-    void ode_system(const state_vector_t &Y, state_vector_t &dYdt, double t);
+    void ode_system(const state_vector_t &Y, state_vector_t &dYdt, double t) override;
 
-    void load_config(CfgReader &cfg);
+    void load_config(CfgReader &cfg) override;
 };
 
 #endif // ELECTROPNEUMOVALVE_EMERGENCY_H

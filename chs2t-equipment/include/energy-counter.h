@@ -41,11 +41,11 @@ private:
     /// Мощность, идущая на образование силы тяги
     double P_trac;
 
-    void ode_system(const state_vector_t &Y, state_vector_t &dYdt, double t);
+    void ode_system(const state_vector_t &Y, state_vector_t &dYdt, double t) override;
 
-    void preStep(state_vector_t &Y, double t);
+    void preStep(state_vector_t &Y, double t) override;
 
-    void load_config(CfgReader &cfg);
+    void load_config(CfgReader &cfg) override;
 };
 
 #endif // ENERGY_COUNTER_H

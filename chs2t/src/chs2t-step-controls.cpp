@@ -75,7 +75,7 @@ void CHS2T::stepControls(const double& t, const double& dt)
 
         sw_panel[cab_idx].step(t, dt);
 
-        auto setButton = [&](TriggerControl &btn, uint16_t io_id)
+        auto setButton = [&](Trigger &btn, uint16_t io_id)
         {
             if (vc_inputs.contains(cab_idx, io_id))
             {

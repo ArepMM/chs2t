@@ -160,19 +160,19 @@ private:
     CHS2tSwitchers sw_panel[CABS_NUM] = {CHS2tSwitchers(), CHS2tSwitchers()};
 
     /// Кнопка "Свисток"
-    TriggerControl button_svistok[CABS_NUM];
+    Trigger button_svistok[CABS_NUM];
 
     /// Кнопка "Тифон"
-    TriggerControl button_tifon[CABS_NUM];
+    Trigger button_tifon[CABS_NUM];
 
     /// Кнопка "Песок"
-    TriggerControl button_sand[CABS_NUM];
+    Trigger button_sand[CABS_NUM];
 
     /// Кнопка "Отпуск электровоза"
-    TriggerControl button_loco_release[CABS_NUM];
+    Trigger button_loco_release[CABS_NUM];
 
     /// Кнопка "Сброс СП-С"
-    TriggerControl button_sbros_cpc[CABS_NUM];
+    Trigger button_sbros_cpc[CABS_NUM];
 
     enum
     {
@@ -183,7 +183,7 @@ private:
     };
 
     /// Триггеры рукояток бдительности
-    TriggerControl rb[CABS_NUM][NUM_RB];
+    Trigger rb[CABS_NUM][NUM_RB];
 
 
     /// Напряжение аккумуляторной батареи
@@ -545,7 +545,7 @@ private:
 
     bool initAutostopProgram(int cab_autostop_request);
 
-    void switcherController(SwitcherControl *sw, uint16_t ref_pos);
+    void switcherController(Switcher* sw, uint16_t ref_pos);
 
     void initAutopilot(const QString& modules_dir, const QString& custom_cfg_dir);
 
@@ -557,7 +557,7 @@ private:
 
     void OffAutopilot() override;
 
-    TriggerControl autopilot_switcher[CABS_NUM];
+    Trigger autopilot_switcher[CABS_NUM];
 
     chs2t_control_t *auto_control[CABS_NUM] = {nullptr, nullptr};
 
@@ -573,7 +573,7 @@ private:
 
     int front_pant_idx = 0;
 
-    TriggerControl shunting_mode_switcher[CABS_NUM];
+    Trigger shunting_mode_switcher[CABS_NUM];
 
     /// Идентификаторы контролов IOController, читаемых в коде электровоза
     enum

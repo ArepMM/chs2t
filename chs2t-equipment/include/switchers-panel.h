@@ -93,8 +93,6 @@ public:
 
     ~CHS2tSwitchers() override;
 
-    void setControl(std::set<std::uint16_t>* keys = nullptr) override;
-
     /// Задать источник сигналов IOController и индекс кабины панели
     void setIOControl(const VehiclesControlSignalsContainer *inputs, size_t cab_idx);
 
@@ -142,7 +140,7 @@ public:
 
     float getSoundSignal(size_t switcher_idx) const override;
 
-    SwitcherControl *getSwitcherPtr(size_t switcher_idx)
+    Switcher *getSwitcherPtr(size_t switcher_idx)
     {
         return &switchers[switcher_idx];
     }
@@ -164,7 +162,7 @@ private:
     Trigger key_state = Trigger();
 
     /// Переключатели
-    SwitcherControl switchers[SWITCHERS_NUMBER];
+    Switcher switchers[SWITCHERS_NUMBER];
 
     /// Источник сигналов IOController
     const VehiclesControlSignalsContainer *iocontrols = nullptr;
@@ -174,7 +172,7 @@ private:
 
     void ode_system(const state_vector_t &Y, state_vector_t &dYdt, double t) override;
 
-    void initControl();
+    void init();
 
     bool isSwitchersOff() const;
 };

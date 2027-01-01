@@ -50,10 +50,10 @@ public:
     double getI56() const;
 
     /// Состояние звука работы
-    virtual sound_state_t getSoundState(size_t idx = 0) const;
+    virtual sound_state_t getSoundState(size_t idx = 0) const override;
 
     /// Сигнал состояния звука работы
-    virtual float getSoundSignal(size_t idx = 0) const;
+    virtual float getSoundSignal(size_t idx = 0) const override;
 
 private:
 
@@ -104,12 +104,12 @@ private:
 
     ampermeters_state_t amp_state;
 
-    void preStep(state_vector_t &Y, double t);
+    void preStep(state_vector_t &Y, double t) override;
 
-    void ode_system(const state_vector_t &Y, state_vector_t &dYdt, double t);
+    void ode_system(const state_vector_t &Y, state_vector_t &dYdt, double t) override;
 
     /// Загрузка данных из конфигурационных файлов
-    void load_config(CfgReader &cfg);
+    void load_config(CfgReader &cfg) override;
 
     double calcCPhi(double I);
 };

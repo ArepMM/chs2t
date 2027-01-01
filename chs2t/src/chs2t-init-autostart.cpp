@@ -71,7 +71,7 @@ bool CHS2T::initAutostartProgram(int cab_autostart_request)
 //------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
-void CHS2T::switcherController(SwitcherControl *sw, uint16_t ref_pos)
+void CHS2T::switcherController(Switcher* sw, uint16_t ref_pos)
 {
     uint16_t cur_pos = sw->getPosition();
 

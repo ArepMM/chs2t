@@ -296,7 +296,7 @@ void Km21KR2::ode_system(const state_vector_t& Y, state_vector_t& dYdt, double t
 //------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
-void Km21KR2::stepKeysControl(double t, double dt)
+void Km21KR2::stepDiscrete(double t, double dt)
 {
     (void) t;
     (void) dt;

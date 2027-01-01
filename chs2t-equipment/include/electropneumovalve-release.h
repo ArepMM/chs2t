@@ -20,7 +20,7 @@ public:
     /// Отпуск пневматических тормозов при реостатном торможении
     bool isPneumoBrakesRelease() const;
 
-    void step(double t, double dt);
+    void step(double t, double dt) override;
 
 private:
 
@@ -29,9 +29,9 @@ private:
 
     bool release_valve_state;
 
-    void ode_system(const state_vector_t &Y, state_vector_t &dYdt, double t);
+    void ode_system(const state_vector_t &Y, state_vector_t &dYdt, double t) override;
 
-    void load_config(CfgReader &cfg);
+    void load_config(CfgReader &cfg) override;
 };
 
 #endif // ELECTROPNEUMOVALVE_RELEASE_H

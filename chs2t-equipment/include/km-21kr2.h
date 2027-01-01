@@ -70,10 +70,10 @@ public:
         HANDLE_REMOVED_SOUND = NUM_SOUNDS + Trigger::OFF_SOUND,
     };
     /// Состояние звука
-    sound_state_t getSoundState(size_t idx = REVERS_CHANGE_POS_SOUND) const;
+    sound_state_t getSoundState(size_t idx = REVERS_CHANGE_POS_SOUND) const override;
 
     /// Сигнал состояния звука
-    float getSoundSignal(size_t idx = REVERS_CHANGE_POS_SOUND) const;
+    float getSoundSignal(size_t idx = REVERS_CHANGE_POS_SOUND) const override;
 
     void lockManualControl(bool lock)
     {
@@ -84,12 +84,6 @@ public:
     void setIOControl(const VehiclesControlSignalsContainer *inputs, size_t cab_idx);
 
 private:
-
-    void ode_system(const state_vector_t &Y, state_vector_t &dYdt, double t);
-
-    void stepKeysControl(double t, double dt);
-
-    void updateCtrlState();
 
     /// Разрешение установить реверсивку (для реализации одной рукоятки на несколько кабин)
     bool is_reverse_handle_allowed = true;
@@ -125,6 +119,12 @@ private:
 
     /// Счётчик и состояние звуков
     std::array <sound_state_t, NUM_SOUNDS> sounds;
+
+    void ode_system(const state_vector_t &Y, state_vector_t &dYdt, double t) override;
+
+    void stepDiscrete(double t, double dt) override;
+
+    void updateCtrlState();
 };
 
 #endif // KM21KR2_H
